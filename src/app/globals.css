@@ -1,26 +1,691 @@
 @import "tailwindcss";
 
+/* ============================================
+   DESIGN SYSTEM: Catholic Academic Aesthetic
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core Colors */
+  --parchment: #FDFBF7;
+  --parchment-warm: #F8F4EC;
+  --parchment-deep: #F0EBE0;
+  --charcoal: #1A1A1A;
+  --charcoal-light: #333333;
+  --charcoal-muted: #5A5A5A;
+
+  /* Liturgical Accent Colors */
+  --gold: #D4AF37;
+  --gold-light: #E8D48B;
+  --gold-faint: rgba(212, 175, 55, 0.08);
+  --crimson: #D80707;
+  --crimson-dark: #A60606;
+  --deep-green: #186420;
+  --deep-green-light: #1E7B28;
+  --royal-purple: #4A154B;
+
+  /* Spacing & Layout */
+  --prose-max-width: 56rem;
+  --toc-width: 280px;
+  --header-height: 4rem;
+
+  /* Typography */
+  --line-height-body: 1.78;
+  --line-height-heading: 1.25;
+
+  /* Shadows */
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-elevated: 0 10px 25px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+
+  /* Dynamic Settings */
+  --font-scale: 1;
+}
+
+/* Theme: Sepia (Warm Reading) */
+.theme-sepia {
+  --parchment: #F4ECD8;
+  --parchment-warm: #EFE4CC;
+  --parchment-deep: #E5D9B9;
+  --charcoal: #433422;
+  --charcoal-light: #5C4B37;
+  --charcoal-muted: #8B7355;
+  --gold-faint: rgba(139, 115, 85, 0.1);
+}
+
+/* Theme: Charcoal (Night Mode) */
+.theme-charcoal {
+  --parchment: #121212;
+  --parchment-warm: #1A1A1A;
+  --parchment-deep: #0A0A0A;
+  --charcoal: #FDFBF7;
+  --charcoal-light: #E0E0E0;
+  --charcoal-muted: #A0A0A0;
+  --gold: #E8D48B;
+  --gold-faint: rgba(232, 212, 139, 0.1);
+  --crimson: #FF4D4D;
+  --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 4px 6px rgba(0, 0, 0, 0.5);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-parchment: var(--parchment);
+  --color-parchment-warm: var(--parchment-warm);
+  --color-parchment-deep: var(--parchment-deep);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-light: var(--charcoal-light);
+  --color-charcoal-muted: var(--charcoal-muted);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-crimson: var(--crimson);
+  --color-crimson-dark: var(--crimson-dark);
+  --color-deep-green: var(--deep-green);
+  --color-royal-purple: var(--royal-purple);
+  --font-serif: var(--font-lora);
+  --font-heading: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--parchment);
+  color: var(--charcoal);
+  font-family: var(--font-lora), 'Georgia', 'Times New Roman', serif;
+  line-height: var(--line-height-body);
+  font-size: calc(1.125rem * var(--font-scale));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: var(--gold-light);
+  color: var(--charcoal);
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--parchment-warm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold), var(--gold-light));
+  border: 2px solid var(--parchment-warm);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* ============================================
+   SCROLL PROGRESS BAR
+   ============================================ */
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--crimson));
+  z-index: 9999;
+  transform-origin: left;
+  will-change: transform;
+}
+
+/* ============================================
+   PROSE / ARTICLE TYPOGRAPHY
+   ============================================ */
+
+.prose-catholic {
+  max-width: var(--prose-max-width);
+  margin: 0 auto;
+  font-size: 1.125rem;
+  line-height: var(--line-height-body);
+  color: var(--charcoal-light);
+}
+
+.prose-catholic p {
+  margin-bottom: 1.5em;
+  text-align: justify;
+  hyphens: auto;
+  word-break: break-word;
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+.prose-catholic p:first-of-type::first-letter {
+  font-size: 4.2em;
+  float: left;
+  line-height: 0.75;
+  margin-right: 0.1em;
+  margin-top: 0.1em;
+  font-family: var(--font-cormorant), serif;
+  color: var(--crimson);
+  font-weight: 700;
+  text-shadow: 1px 1px 0 var(--gold-light), 2px 2px 0 rgba(0,0,0,0.1);
+  padding: 4px;
+}
+
+/* Headings */
+.prose-catholic h1 {
+  font-family: var(--font-cormorant), serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: var(--line-height-heading);
+  color: var(--charcoal);
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.prose-catholic h2 {
+  font-family: var(--font-cormorant), serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--charcoal);
+  margin-top: 3.5rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--gold);
+  letter-spacing: 0.01em;
+  position: relative;
+}
+
+.prose-catholic h2::after {
+  content: '✦';
+  position: absolute;
+  bottom: -0.7em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--parchment);
+  padding: 0 0.75rem;
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.prose-catholic h3 {
+  font-family: var(--font-cormorant), serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--charcoal);
+  margin-top: 2.5rem;
+  margin-bottom: 0.8rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--crimson);
+}
+
+/* Links */
+.prose-catholic a {
+  color: var(--crimson);
+  text-decoration: underline;
+  text-decoration-color: rgba(216, 7, 7, 0.3);
+  text-underline-offset: 3px;
+  transition: all 0.2s ease;
+}
+
+.prose-catholic a:hover {
+  color: var(--crimson-dark);
+  text-decoration-color: var(--crimson);
+}
+
+/* Strong & Emphasis */
+.prose-catholic strong {
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.prose-catholic em {
+  font-style: italic;
+  color: var(--charcoal-light);
+}
+
+/* ============================================
+   BLOCKQUOTE STYLING (Biblical / Papal Quotes)
+   ============================================ */
+
+.prose-catholic blockquote {
+  position: relative;
+  margin: 2.5rem 0;
+  padding: 1.5rem 2rem;
+  padding-left: 2rem;
+  border-left: 4px solid var(--gold);
+  background: linear-gradient(135deg, var(--gold-faint), rgba(253, 251, 247, 0.5));
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: var(--charcoal-light);
+  box-shadow: var(--shadow-soft);
+}
+
+.prose-catholic blockquote::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.15rem;
+  left: 0.5rem;
+  font-size: 4rem;
+  color: var(--gold-light);
+  font-family: var(--font-cormorant), serif;
+  line-height: 1;
+  opacity: 0.6;
+}
+
+.prose-catholic blockquote p {
+  margin-bottom: 0.5em;
+  text-align: left;
+  font-size: 1.05rem;
+}
+
+.prose-catholic blockquote p:first-of-type::first-letter {
+  font-size: inherit;
+  float: none;
+  line-height: inherit;
+  margin-right: 0;
+  margin-top: 0;
+  font-family: inherit;
+  color: inherit;
+  font-weight: inherit;
+}
+
+/* ============================================
+   TABLE STYLING
+   ============================================ */
+
+.prose-catholic table {
+  width: 100%;
+  margin: 2.5rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.prose-catholic thead {
+  background: linear-gradient(135deg, var(--charcoal), #2a2a2a);
+}
+
+.prose-catholic thead th {
+  padding: 1rem 1.2rem;
+  text-align: left;
+  color: var(--gold-light);
+  font-family: var(--font-cormorant), serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--gold);
+}
+
+.prose-catholic tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.prose-catholic tbody tr:nth-child(odd) {
+  background-color: rgba(240, 235, 224, 0.4);
+}
+
+.prose-catholic tbody tr:nth-child(even) {
+  background-color: rgba(253, 251, 247, 0.8);
+}
+
+.prose-catholic tbody tr:hover {
+  background-color: var(--gold-faint);
+}
+
+.prose-catholic tbody td {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  vertical-align: top;
+  color: var(--charcoal-light);
+}
+
+.prose-catholic tbody td:first-child {
+  font-weight: 600;
+  color: var(--charcoal);
+  font-family: var(--font-cormorant), serif;
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   FOOTNOTE / SUPERSCRIPT STYLING
+   ============================================ */
+
+.footnote-ref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65em;
+  font-weight: 600;
+  color: var(--crimson);
+  background: rgba(216, 7, 7, 0.06);
+  border: 1px solid rgba(216, 7, 7, 0.15);
+  border-radius: 999px;
+  min-width: 1.4em;
+  height: 1.4em;
+  padding: 0 0.3em;
+  vertical-align: super;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  line-height: 1;
+  font-family: system-ui, sans-serif;
+  margin-left: 1px;
+}
+
+.footnote-ref:hover {
+  background: var(--crimson);
+  color: white;
+  border-color: var(--crimson);
+  transform: scale(1.15);
+}
+
+/* ============================================
+   FOOTNOTES SECTION
+   ============================================ */
+
+.footnotes-section {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--gold);
+  position: relative;
+}
+
+.footnotes-section::before {
+  content: '※ Nguồn Trích Dẫn';
+  position: absolute;
+  top: -0.8em;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--parchment);
+  padding: 0 1.5rem;
+  font-family: var(--font-cormorant), serif;
+  font-size: 0.9rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.footnotes-section ol {
+  list-style: none;
+  counter-reset: footnote-counter;
+  padding-left: 0;
+  margin: 1.5rem 0 0;
+}
+
+.footnotes-section li {
+  counter-increment: footnote-counter;
+  position: relative;
+  padding-left: 2.5rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--charcoal-muted);
+}
+
+.footnotes-section li::before {
+  content: counter(footnote-counter);
+  position: absolute;
+  left: 0;
+  top: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--crimson);
+  background: rgba(216, 7, 7, 0.06);
+  border: 1px solid rgba(216, 7, 7, 0.15);
+  border-radius: 999px;
+  font-family: system-ui, sans-serif;
+}
+
+.footnotes-section a {
+  color: var(--crimson);
+  word-break: break-all;
+}
+
+/* ============================================
+   LAYOUT GRID & TOC COLUMN
+   ============================================ */
+
+.main-grid {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 0;
+  transition: all 0.3s ease;
+}
+
+.toc-column {
+  display: none;
+  position: relative;
+  padding-top: 2rem;
+}
+
+@media (min-width: 1280px) {
+  .main-grid {
+    /* Perfectly centers the [TOC + Gap + Article] block */
+    grid-template-columns: 1fr 280px 4rem 56rem 1fr !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .toc-column {
+    display: block;
+    grid-column: 2;
+    padding-right: 0;
+  }
+  .main-grid article {
+    grid-column: 4;
+    max-width: 56rem;
+  }
+  .grid-spacer {
+    display: block;
+    grid-column: 5;
+  }
+}
+
+.grid-spacer {
+  display: none;
+}
+
+/* ============================================
+   TABLE OF CONTENTS SIDEBAR
+   ============================================ */
+
+.toc-sidebar {
+  position: sticky;
+  top: 5rem;
+  width: var(--toc-width);
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  padding-right: 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-light) transparent;
+  border-right: 1px solid var(--gold-faint);
+}
+
+.toc-sidebar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.toc-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.toc-sidebar::-webkit-scrollbar-thumb {
+  background-color: var(--gold-light);
+  border-radius: 3px;
+}
+
+.toc-link {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--charcoal-muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all 0.25s ease;
+  margin-bottom: 2px;
+}
+
+.toc-link:hover {
+  color: var(--charcoal);
+  border-left-color: var(--gold-light);
+  background: var(--gold-faint);
+}
+
+.toc-link.active {
+  color: var(--crimson);
+  border-left-color: var(--crimson);
+  background: rgba(216, 7, 7, 0.04);
+  font-weight: 600;
+}
+
+.toc-link-h3 {
+  padding-left: 1.5rem;
+  font-size: 0.75rem;
+}
+
+/* ============================================
+   HEADER / DECORATIVE
+   ============================================ */
+
+.ornamental-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0;
+  color: var(--gold);
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.ornamental-divider::before,
+.ornamental-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Cross decoration for title */
+.cross-ornament {
+  color: var(--gold);
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  opacity: 0.6;
+}
+
+/* ============================================
+   RESPONSIVE TYPOGRAPHY
+   ============================================ */
+
+@media (max-width: 768px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .prose-catholic {
+    font-size: 1rem;
+    padding: 0 1rem;
+  }
+
+  .prose-catholic h1 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .prose-catholic h2 {
+    font-size: 1.25rem;
+    margin-top: 2rem;
+    padding-bottom: 0.4rem;
+  }
+
+  .prose-catholic h3 {
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+  }
+
+  .prose-catholic p:first-of-type::first-letter {
+    font-size: 2.5em;
+  }
+
+  .prose-catholic blockquote {
+    margin: 1.5rem 0;
+    padding: 1rem 1.2rem;
+    padding-left: 1.2rem;
+  }
+
+  .prose-catholic table {
+    font-size: 0.8rem;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Smooth scroll for all anchor links */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Print styles */
+@media print {
+  .scroll-progress-bar,
+  .toc-sidebar,
+  .back-to-top {
+    display: none !important;
+  }
+
+  .prose-catholic {
+    max-width: 100%;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
 }
